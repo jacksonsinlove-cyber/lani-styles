@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lani Styles — Sacramento Beauty by Halani Jackson</title>
+<meta name="description" content="Lani Styles: nails, lashes, brows, braids, locs and weaves in Sacramento, CA by Halani Jackson. Book your appointment online.">
+<script>
+/* Theme: applied before first paint. Persisted in localStorage key "lani-theme".
+   First visit follows the visitor's system preference. */
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem('lani-theme'); } catch (e) {}
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --surface:#fdf7f9;
+    --surface-2:#f9eef3;
+    --text:#33182a;            /* dark maroon-plum */
+    --muted:#7a5a6d;
+    --pink:#e7548f;            /* primary buttons (light) */
+    --pink-hover:#d63f7d;
+    --gold:#b8912f;            /* gold accents (light) */
+    --border:#eedde6;
+    --card-shadow:0 6px 24px rgba(51,24,42,.08);
+    --selected-ring:#e7548f;
+    --header-bg:rgba(255,255,255,.92);
+  }
+  html[data-theme="dark"]{
+    --bg:#200d18;              /* maroon — dark mode only */
+    --surface:#2c1222;
+    --surface-2:#38182c;
+    --text:#fdf6ec;            /* cream */
+    --muted:#cfa9ba;           /* blush */
+    --pink:#f078a8;            /* braid-pink */
+    --pink-hover:#f58fb9;
+    --gold:#e0be5a;
+    --border:#4a2438;
+    --card-shadow:0 6px 24px rgba(0,0,0,.35);
+    --selected-ring:#f078a8;
+    --header-bg:rgba(32,13,24,.92);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg);color:var(--text);
+    line-height:1.55;font-weight:300;
+    transition:background .3s ease,color .3s ease;
+  }
+  h1,h2,h3,.wordmark{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:.01em}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--header-bg);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .wordmark{font-size:1.55rem;text-decoration:none;white-space:nowrap}
+  .wordmark span{color:var(--gold);font-style:italic}
+  nav{display:flex;gap:20px;margin-left:auto}
+  nav a{text-decoration:none;font-size:.95rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+  nav a:hover{color:var(--pink)}
+  .header-actions{display:flex;align-items:center;gap:10px;margin-left:8px}
+  .theme-toggle{
+    width:40px;height:40px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--border);background:var(--surface);
+    display:inline-flex;align-items:center;justify-content:center;
+    color:var(--gold);transition:transform .15s ease;
+  }
+  .theme-toggle:hover{transform:scale(1.07)}
+  .theme-toggle svg{width:20px;height:20px}
+  html[data-theme="light"] .icon-moon{display:block}
+  html[data-theme="light"] .icon-sun{display:none}
+  html[data-theme="dark"] .icon-moon{display:none}
+  html[data-theme="dark"] .icon-sun{display:block}
+  .btn{
+    display:inline-block;border:none;cursor:pointer;text-decoration:none;
+    background:var(--pink);color:#fff;font-family:inherit;
+    font-size:1rem;font-weight:500;letter-spacing:.03em;
+    padding:12px 26px;border-radius:999px;
+    transition:background .2s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--pink-hover);transform:translateY(-1px)}
+  .btn-small{padding:9px 20px;font-size:.92rem}
+  .btn-gold{background:var(--gold);color:#2a1a08}
+  html[data-theme="dark"] .btn-gold{color:#200d18}
+  .btn-gold:hover{filter:brightness(1.08);background:var(--gold)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    text-align:center;padding:72px 20px 56px;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 0%, var(--surface-2), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 85% 0%, var(--surface-2), transparent 70%);
+  }
+  .hero .kicker{
+    text-transform:uppercase;letter-spacing:.28em;font-size:.78rem;
+    color:var(--gold);font-weight:500;margin-bottom:14px;
+  }
+  .hero h1{font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.08}
+  .hero h1 em{color:var(--pink);font-style:italic}
+  .hero p{max-width:560px;margin:18px auto 28px;color:var(--muted);font-size:1.08rem}
+  .hero-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 0;color:var(--gold)}
+  .hero-rule::before,.hero-rule::after{content:"";height:1px;width:64px;background:var(--gold);opacity:.6}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0}
+  .section-head{text-align:center;margin-bottom:34px}
+  .section-head .kicker{text-transform:uppercase;letter-spacing:.26em;font-size:.75rem;color:var(--gold);font-weight:500;margin-bottom:8px}
+  .section-head h2{font-size:clamp(1.8rem,4.5vw,2.5rem)}
+  .section-head p{color:var(--muted);max-width:520px;margin:10px auto 0}
+
+  /* ---------- Services ---------- */
+  .category{margin-bottom:40px}
+  .category h3{
+    font-size:1.35rem;margin-bottom:16px;padding-bottom:8px;
+    border-bottom:1px solid var(--border);color:var(--text);
+  }
+  .category h3 span{color:var(--gold)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{
+    background:var(--surface);border:1.5px solid var(--border);border-radius:16px;
+    padding:20px;cursor:pointer;box-shadow:var(--card-shadow);
+    transition:border-color .15s ease,transform .15s ease;
+    position:relative;text-align:left;width:100%;font-family:inherit;color:inherit;
+  }
+  .card:hover{transform:translateY(-2px)}
+  .card.selected{border-color:var(--selected-ring);background:var(--surface-2)}
+  .card .check{
+    position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;
+    border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:.8rem;background:transparent;transition:all .15s ease;
+  }
+  .card.selected .check{background:var(--pink);border-color:var(--pink)}
+  .card .check svg{width:13px;height:13px;opacity:0}
+  .card.selected .check svg{opacity:1}
+  .card h4{font-family:'Playfair Display',Georgia,serif;font-size:1.12rem;font-weight:600;margin:0 34px 6px 0}
+  .card p{color:var(--muted);font-size:.94rem;margin-bottom:12px}
+  .card .meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price{font-size:1.2rem;font-weight:600;color:var(--text)}
+  .compare{color:var(--muted);text-decoration:line-through;font-size:.95rem}
+  .save{color:var(--gold);font-size:.82rem;font-weight:500;letter-spacing:.02em}
+  .duration{color:var(--muted);font-size:.85rem}
+
+  /* ---------- Booking ---------- */
+  #book{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  @media (max-width:760px){.booking-grid{grid-template-columns:1fr} nav{display:none}}
+  .summary-box{
+    background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:22px;
+  }
+  .summary-box h3{font-size:1.2rem;margin-bottom:12px}
+  .summary-empty{color:var(--muted)}
+  .summary-list{list-style:none}
+  .summary-list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:.98rem}
+  .summary-list li:last-child{border-bottom:none}
+  .summary-total{display:flex;justify-content:space-between;margin-top:14px;font-size:1.15rem;font-weight:600}
+  .deposit-note{
+    margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.93rem;
+    background:var(--surface-2);border:1px solid var(--gold);color:var(--text);display:none;
+  }
+  .deposit-note.show{display:block}
+  form .field{margin-bottom:16px}
+  form label{display:block;font-size:.9rem;font-weight:500;letter-spacing:.03em;margin-bottom:6px}
+  form input,form textarea{
+    width:100%;padding:12px 14px;border-radius:10px;font-family:inherit;font-size:1rem;font-weight:300;
+    border:1px solid var(--border);background:var(--bg);color:var(--text);
+  }
+  form input:focus,form textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:transparent}
+  form textarea{resize:vertical;min-height:84px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.form-row{grid-template-columns:1fr}}
+  .form-msg{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:.96rem;display:none}
+  .form-msg.show{display:block}
+  .form-msg.success{background:var(--surface-2);border:1px solid var(--gold)}
+  .form-msg.error{background:#fdeef4;border:1px solid #e7548f;color:#7c1d44}
+  html[data-theme="dark"] .form-msg.error{background:#3d1428;color:#f6c9da;border-color:#f078a8}
+  .form-msg ul{margin:6px 0 0 18px}
+
+  /* ---------- About / College fund ---------- */
+  .about-text{max-width:640px;margin:0 auto;text-align:center;color:var(--muted);font-size:1.05rem}
+  .about-text strong{color:var(--text);font-weight:500}
+  #college-fund{text-align:center}
+  #college-fund p{max-width:560px;margin:0 auto 24px;color:var(--muted);font-size:1.05rem}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border);padding:34px 0;text-align:center;color:var(--muted);font-size:.92rem}
+  footer .wordmark{font-size:1.25rem;color:var(--text)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Lani <span>Styles</span></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#college-fund">College Fund</a>
+      <a href="#book">Book</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle day and night theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
+      <a class="btn btn-small" href="#book">Book</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="kicker">Sacramento, California</div>
+    <h1>Lani <em>Styles</em></h1>
+    <p>Sacramento beauty services by Halani Jackson — nails, lashes, brows, braids, locs, and weaves. Pick your services, see your total, and book your appointment below.</p>
+    <a class="btn" href="#book">Book an Appointment</a>
+    <div class="hero-rule" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The Menu</div>
+        <h2>Services</h2>
+        <p>Tap a service to add it to your appointment — you can book more than one in a single visit. Your total updates as you go.</p>
+      </div>
+      <div id="serviceGroups"></div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Reserve Your Chair</div>
+        <h2>Book an Appointment</h2>
+      </div>
+      <div class="booking-grid">
+        <div class="summary-box">
+          <h3>Your Appointment</h3>
+          <p class="summary-empty" id="summaryEmpty">No services selected yet — tap services above to add them.</p>
+          <ul class="summary-list" id="summaryList"></ul>
+          <div class="summary-total"><span>Total</span><span id="summaryTotal">$0</span></div>
+          <div class="deposit-note" id="depositNote"></div>
+        </div>
+        <form id="bookingForm" novalidate>
+          <div class="field">
+            <label for="clientName">Your name *</label>
+            <input id="clientName" name="clientName" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="clientPhone">Phone number *</label>
+            <input id="clientPhone" name="clientPhone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="reqDate">Preferred date</label>
+              <input id="reqDate" name="reqDate" type="date">
+            </div>
+            <div class="field">
+              <label for="reqTime">Preferred time</label>
+              <input id="reqTime" name="reqTime" type="text" placeholder="e.g. Saturday afternoon">
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" placeholder="Anything Lani should know — inspiration, allergies, occasion…"></textarea>
+          </div>
+          <button class="btn" type="submit" id="submitBtn">Request Appointment</button>
+          <div class="form-msg" id="formMsg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Meet Your Stylist</div>
+        <h2>About Halani</h2>
+      </div>
+      <p class="about-text"><strong>Halani Jackson</strong> is a young Sacramento stylist building her business, Lani Styles, one client at a time. Every appointment supports her savings for <strong>UCLA</strong>, on her path to becoming an <strong>anesthesiologist</strong>.</p>
+    </div>
+  </section>
+
+  <!-- College Fund -->
+  <section id="college-fund">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Support the Dream</div>
+        <h2>The College Fund</h2>
+      </div>
+      <p>Halani is saving for UCLA on her way to becoming an anesthesiologist. If you'd like to support her college fund directly, donations are gratefully accepted — every dollar goes toward her education.</p>
+      <!-- Donation link is not set yet: this button is a placeholder anchor within this section.
+           Do NOT point it at an invented payment URL. -->
+      <a class="btn btn-gold" href="#college-fund" id="donateBtn">Donate to the College Fund</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wordmark">Lani <span>Styles</span></div>
+    <p>Lani Styles · Sacramento, CA</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Lani Styles — booking configuration
+   ------------------------------------------------------------
+   SUPABASE_URL:     the Lani Styles Supabase project URL.
+   SUPABASE_ANON_KEY: paste the project's public "anon" key here
+   at launch, replacing the placeholder value below. While the
+   placeholder is still in place, the form runs in a friendly
+   pre-launch mode and does not send anything.
+   ============================================================ */
+const SUPABASE_URL = "https://bauywpgypxnckkuqoinu.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhdXl3cGd5cHhuY2trdXFvaW51Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzM4MjgsImV4cCI6MjExMjYwOTgyOH0.rzKw3BgpMjzVZVnyvePTohLzV_-hFXkBCIefVu07pBU";
+
+/* ---------- Service catalog (Lani Styles, Sacramento) ---------- */
+const SERVICES = [
+  /* Hair */
+  { id: 2,  category: "Hair", name: "Natural Hair Braiding",        price: 75,    marketPrice: 100, durationMinutes: null, description: "Feed-in and protective braiding on your natural hair — cornrows, stitch braids, and more." },
+  { id: 3,  category: "Hair", name: "Locs — Retwist & Style",       price: 94,    marketPrice: 125, durationMinutes: null, description: "Fresh retwist with styling — clean roots, polished finish." },
+  { id: 4,  category: "Hair", name: "Weave — Sew-In Install",       price: 124,   marketPrice: 165, durationMinutes: null, description: "Traditional sew-in install with a seamless, natural finish." },
+  { id: 5,  category: "Hair", name: "Natural Hair Extensions",      price: 150,   marketPrice: 200, durationMinutes: null, description: "Extension installs that blend with your natural hair — tape-ins and wefts, installed and styled." },
+  { id: 6,  category: "Hair", name: "Wig Styling & Making",         price: 98,    marketPrice: 130, durationMinutes: null, description: "Custom wig making, installs, and styling — fitted, melted, and finished by hand." },
+  { id: 15, category: "Hair", name: "Braids — Medium Knotless",     price: 150,   marketPrice: 200, durationMinutes: null, description: "Medium knotless braids — lightweight, tension-free, and versatile." },
+  { id: 16, category: "Hair", name: "Braids — Medium Box Braids",   price: 131,   marketPrice: 175, durationMinutes: null, description: "Classic medium box braids, neat parts and a clean finish." },
+  /* Nails */
+  { id: 7,  category: "Nails", name: "Acrylic Full Set",            price: 41,    marketPrice: 55,  durationMinutes: 75,   description: "A fresh full set — pick your shape, length, and design." },
+  { id: 8,  category: "Nails", name: "Acrylic Fill",                price: 34,    marketPrice: 45,  durationMinutes: 60,   description: "Fill and refresh for your existing set, with a polish or design change." },
+  { id: 9,  category: "Nails", name: "Gel Manicure",                price: 30,    marketPrice: 40,  durationMinutes: null, description: "Gel polish manicure — clean cuticle care and a glossy, long-wear finish." },
+  { id: 10, category: "Nails", name: "Pedicure",                    price: 38,    marketPrice: 50,  durationMinutes: null, description: "A relaxing pedicure that leaves your feet soft, smooth, and polished." },
+  /* Lashes & Brows */
+  { id: 1,  category: "Lashes & Brows", name: "Eyebrow Threading",          price: 10.50, marketPrice: 14,  durationMinutes: null, description: "Precise threading for clean, sculpted brows — no wax, no irritation." },
+  { id: 11, category: "Lashes & Brows", name: "Lash Extensions — Classic Set", price: 75, marketPrice: 100, durationMinutes: null, description: "One-to-one classic lashes for a natural, everyday glam look." },
+  { id: 12, category: "Lashes & Brows", name: "Lash Extensions — Volume Set",  price: 83, marketPrice: 110, durationMinutes: null, description: "Fuller, fluffier volume fans for a dramatic finish." },
+  { id: 13, category: "Lashes & Brows", name: "Brow Lamination & Tint",        price: 41, marketPrice: 55,  durationMinutes: null, description: "Laminated, lifted brows with a tint for a fuller, sculpted look." },
+  { id: 14, category: "Lashes & Brows", name: "Brow Shaping & Tint",           price: 26, marketPrice: 35,  durationMinutes: null, description: "Shape, wax, and tint — brows that frame your face." }
+];
+const CATEGORY_ORDER = ["Hair", "Nails", "Lashes & Brows"];
+const DEPOSIT_THRESHOLD = 50;   /* deposits apply to bookings over $50 */
+const DEPOSIT_RATE = 0.10;      /* 10% deposit */
+
+/* ---------- Helpers ---------- */
+function money(n) {
+  return "$" + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+}
+function round2(n) { return Math.round(n * 100) / 100; }
+
+/* ---------- Render service cards ---------- */
+const selected = new Set();
+const groupsEl = document.getElementById('serviceGroups');
+
+CATEGORY_ORDER.forEach(function (cat) {
+  const group = document.createElement('div');
+  group.className = 'category';
+  const heading = document.createElement('h3');
+  heading.innerHTML = cat.replace(/&/g, '&amp;') + ' <span aria-hidden="true">✦</span>';
+  group.appendChild(heading);
+  const cards = document.createElement('div');
+  cards.className = 'cards';
+
+  SERVICES.filter(function (s) { return s.category === cat; }).forEach(function (s) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.setAttribute('aria-pressed', 'false');
+    card.dataset.serviceId = s.id;
+
+    let meta = '<span class="price">' + money(s.price) + '</span>';
+    if (s.marketPrice) {
+      meta += '<span class="compare">' + money(s.marketPrice) + '</span>';
+      meta += '<span class="save">You save ' + money(round2(s.marketPrice - s.price)) + '</span>';
+    }
+    if (s.durationMinutes) {
+      meta += '<span class="duration">' + s.durationMinutes + ' min</span>';
+    }
+
+    card.innerHTML =
+      '<span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></span>' +
+      '<h4></h4><p></p><div class="meta">' + meta + '</div>';
+    card.querySelector('h4').textContent = s.name;
+    card.querySelector('p').textContent = s.description;
+
+    card.addEventListener('click', function () {
+      if (selected.has(s.id)) { selected.delete(s.id); } else { selected.add(s.id); }
+      card.classList.toggle('selected', selected.has(s.id));
+      card.setAttribute('aria-pressed', selected.has(s.id) ? 'true' : 'false');
+      renderSummary();
+    });
+    cards.appendChild(card);
+  });
+
+  group.appendChild(cards);
+  groupsEl.appendChild(group);
+});
+
+/* ---------- Booking summary ---------- */
+const summaryEmpty = document.getElementById('summaryEmpty');
+const summaryList  = document.getElementById('summaryList');
+const summaryTotal = document.getElementById('summaryTotal');
+const depositNote  = document.getElementById('depositNote');
+
+function selectedServices() {
+  return SERVICES.filter(function (s) { return selected.has(s.id); });
+}
+function currentTotal() {
+  return round2(selectedServices().reduce(function (sum, s) { return sum + s.price; }, 0));
+}
+function currentDeposit(total) {
+  return total > DEPOSIT_THRESHOLD ? round2(total * DEPOSIT_RATE) : 0;
+}
+
+function renderSummary() {
+  const chosen = selectedServices();
+  const total = currentTotal();
+  summaryList.innerHTML = '';
+  chosen.forEach(function (s) {
+    const li = document.createElement('li');
+    const name = document.createElement('span'); name.textContent = s.name;
+    const price = document.createElement('span'); price.textContent = money(s.price);
+    li.appendChild(name); li.appendChild(price);
+    summaryList.appendChild(li);
+  });
+  summaryEmpty.style.display = chosen.length ? 'none' : 'block';
+  summaryTotal.textContent = money(total);
+
+  const deposit = currentDeposit(total);
+  if (deposit > 0) {
+    depositNote.textContent = 'A 10% deposit of ' + money(deposit) + ' applies to hold this appointment (bookings over $50). Lani will confirm your deposit details when she confirms your booking.';
+    depositNote.classList.add('show');
+  } else {
+    depositNote.classList.remove('show');
+    depositNote.textContent = '';
+  }
+}
+renderSummary();
+
+/* ---------- Theme toggle ---------- */
+document.getElementById('themeToggle').addEventListener('click', function () {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('lani-theme', next); } catch (e) {}
+});
+
+/* ---------- Booking submit ---------- */
+const form = document.getElementById('bookingForm');
+const formMsg = document.getElementById('formMsg');
+const submitBtn = document.getElementById('submitBtn');
+
+function showMsg(kind, html) {
+  formMsg.className = 'form-msg show ' + kind;
+  formMsg.innerHTML = html;
+}
+
+form.addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+
+  const name  = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const date  = document.getElementById('reqDate').value;
+  const time  = document.getElementById('reqTime').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+  const chosen = selectedServices();
+  const total = currentTotal();
+  const deposit = currentDeposit(total);
+
+  /* Basic validation: name, phone, at least one service. */
+  if (!name || !phone || chosen.length === 0) {
+    const missing = [];
+    if (!name) missing.push('your name');
+    if (!phone) missing.push('your phone number');
+    if (chosen.length === 0) missing.push('at least one service');
+    showMsg('error', 'Almost there — please add ' + missing.join(', ') + ' so Lani can book you in.');
+    return;
+  }
+
+  const serviceNames = chosen.map(function (s) { return s.name; });
+
+  /* Pre-launch mode: no anon key pasted yet — never error, never send. */
+  if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf("PASTE_") === 0) {
+    let html = '<strong>Online booking opens at launch.</strong> Your selected services are saved right here on this page — please screenshot this page and show it to Lani:' +
+      '<ul>' + serviceNames.map(function (n) { return '<li>' + n.replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul>' +
+      '<div style="margin-top:6px">Total: <strong>' + money(total) + '</strong>' +
+      (deposit > 0 ? ' · Deposit to hold: <strong>' + money(deposit) + '</strong>' : '') + '</div>';
+    showMsg('success', html);
+    return;
+  }
+
+  const payload = {
+    client_name: name,
+    client_phone: phone,
+    services: serviceNames,
+    total: total,
+    deposit_due: deposit,
+    requested_date: date || null,
+    requested_time: time || null,
+    notes: notes || null
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/bookings', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showMsg('success', '<strong>Thank you, ' + name.split(' ')[0].replace(/</g, '&lt;') + '!</strong> Your appointment request is in. Lani will confirm your booking' +
+        (deposit > 0 ? ' and your ' + money(deposit) + ' deposit details' : '') + ' shortly.');
+      form.reset();
+      selected.clear();
+      document.querySelectorAll('.card.selected').forEach(function (c) {
+        c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false');
+      });
+      renderSummary();
+    } else {
+      showMsg('error', 'Something went wrong sending your request (status ' + res.status + '). Please try again in a moment.');
+    }
+  } catch (err) {
+    showMsg('error', 'Something went wrong sending your request. Please check your connection and try again.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Request Appointment';
+  }
+});
+</script>
+</body>
+</html>
